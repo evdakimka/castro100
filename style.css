@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Castro famq | Сообщество — единство и адекватность</title>
+    <meta name="description" content="Castro famq — это не работа, а семья. Мы за единство, адекватность и развитие. Присоединяйся к нам в Discord.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0218;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+            color: #f3eaff;
+        }
+
+        /* Анимированные блобы */
+        .bg-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(130px);
+            z-index: 0;
+            opacity: 0.55;
+            animation: floatBlob 22s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+
+        .blob1 {
+            background: #a855f7;
+            width: 55vw;
+            height: 55vw;
+            top: -20vh;
+            left: -15vw;
+            animation-duration: 19s;
+        }
+
+        .blob2 {
+            background: #7c3aed;
+            width: 65vw;
+            height: 65vw;
+            bottom: -35vh;
+            right: -20vw;
+            animation-duration: 24s;
+            animation-delay: -3s;
+        }
+
+        .blob3 {
+            background: #c026d3;
+            width: 45vw;
+            height: 45vw;
+            top: 40vh;
+            right: 5vw;
+            filter: blur(110px);
+            opacity: 0.45;
+            animation-duration: 27s;
+            animation-delay: -6s;
+        }
+
+        .blob4 {
+            background: #4c1d95;
+            width: 40vw;
+            height: 40vw;
+            bottom: 10vh;
+            left: 10vw;
+            filter: blur(120px);
+            opacity: 0.5;
+            animation-duration: 21s;
+            animation-delay: -2s;
+        }
+
+        @keyframes floatBlob {
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            100% {
+                transform: translate(6%, 7%) scale(1.2) rotate(5deg);
+            }
+        }
+
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.045'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.3;
+        }
+
+        .grid-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(transparent, transparent 39px, rgba(139, 92, 246, 0.12) 40px),
+                repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(139, 92, 246, 0.12) 40px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            max-width: 1300px;
+            margin: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .glass-card {
+            background: rgba(12, 4, 28, 0.55);
+            backdrop-filter: blur(14px);
+            border-radius: 3rem;
+            border: 1px solid rgba(168, 85, 247, 0.45);
+            box-shadow: 0 35px 65px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(168, 85, 247, 0.2), 0 0 45px rgba(139, 92, 246, 0.3);
+            padding: 3rem 2.5rem;
+            width: 100%;
+            max-width: 760px;
+            text-align: left;
+            transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: scale(1.01) translateY(-6px);
+            box-shadow: 0 40px 75px rgba(0, 0, 0, 0.5), 0 0 0 1.5px rgba(196, 132, 255, 0.5), 0 0 60px rgba(139, 92, 246, 0.6);
+            border-color: rgba(192, 132, 252, 0.7);
+        }
+
+        .discord-glow-icon {
+            font-size: 5rem;
+            color: #d8b4fe;
+            filter: drop-shadow(0 0 12px #b77cff) drop-shadow(0 0 25px #8b5cf6);
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .glass-card:hover .discord-glow-icon {
+            filter: drop-shadow(0 0 18px #c084fc) drop-shadow(0 0 30px #a855f7);
+            transform: scale(1.02);
+        }
+
+        h1 {
+            font-size: 3.3rem;
+            font-weight: 800;
+            background: linear-gradient(125deg, #f0e6ff, #d9b4ff, #b77eff, #9b4dff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.65rem;
+            letter-spacing: -0.02em;
+            text-align: center;
+        }
+
+        .purple-badge {
+            display: inline-block;
+            background: rgba(168, 85, 247, 0.22);
+            backdrop-filter: blur(6px);
+            padding: 0.3rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.4px;
+            border: 0.5px solid rgba(168, 85, 247, 0.4);
+            margin-bottom: 1.8rem;
+            color: #e9d5ff;
+            text-align: center;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .manifesto-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin: 1rem 0 1rem 0;
+            background: linear-gradient(135deg, #e9d5ff, #c084fc);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .principles-list {
+            list-style: none;
+            margin: 1rem 0 1.2rem 0;
+        }
+
+        .principles-list li {
+            margin-bottom: 1.2rem;
+            padding-left: 1.8rem;
+            position: relative;
+            line-height: 1.45;
+            font-size: 1rem;
+            color: rgba(245, 235, 255, 0.92);
+        }
+
+        .principles-list li:before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: #c084fc;
+            font-size: 1.2rem;
+            text-shadow: 0 0 5px #a855f7;
+        }
+
+        .highlight {
+            color: #e2b6ff;
+            font-weight: 600;
+        }
+
+        .quote-note {
+            background: rgba(128, 90, 213, 0.2);
+            border-left: 3px solid #b77eff;
+            padding: 0.8rem 1.2rem;
+            border-radius: 1rem;
+            margin: 1.2rem 0 1rem 0;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: #d9c8ff;
+        }
+
+        .discord-join-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            background: linear-gradient(115deg, #6d28d9, #a21caf, #8b5cf6);
+            background-size: 220% auto;
+            color: white;
+            font-weight: 700;
+            font-size: 1.25rem;
+            padding: 1rem 2.2rem;
+            border-radius: 80px;
+            text-decoration: none;
+            transition: all 0.35s ease;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 0 14px rgba(139, 92, 246, 0.7);
+            letter-spacing: 0.3px;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: 340px;
+            margin: 0 auto;
+        }
+
+        .discord-join-btn i {
+            font-size: 1.6rem;
+            transition: transform 0.2s;
+        }
+
+        .discord-join-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            background-position: right center;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.5), 0 0 28px #c084fc;
+        }
+
+        .discord-join-btn:active {
+            transform: scale(0.97);
+        }
+
+        .discord-join-btn:hover i {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .discord-join-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.4s ease, height 0.4s ease;
+        }
+
+        .discord-join-btn:focus::after {
+            width: 280px;
+            height: 280px;
+            opacity: 0;
+        }
+
+        .stats-mini {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(128, 90, 213, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 0.5px solid rgba(168, 85, 247, 0.4);
+        }
+
+        .stat-item i {
+            color: #c084fc;
+            font-size: 0.9rem;
+        }
+
+        .footer-note {
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            opacity: 0.65;
+            text-align: center;
+            transition: opacity 0.2s;
+        }
+
+        .footer-note a {
+            color: #d8b4fe;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-note a:hover {
+            text-decoration: underline;
+            color: #f0e6ff;
+        }
+
+        .animate-child {
+            opacity: 0;
+            animation: fadeSlideUp 0.7s forwards cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .glass-card .discord-glow-icon { animation-delay: 0.05s; }
+        .glass-card h1 { animation-delay: 0.15s; }
+        .glass-card .purple-badge { animation-delay: 0.25s; }
+        .glass-card .manifesto-title { animation-delay: 0.32s; }
+        .glass-card .principles-list { animation-delay: 0.4s; }
+        .glass-card .quote-note { animation-delay: 0.55s; }
+        .glass-card .discord-join-btn { animation-delay: 0.68s; }
+        .glass-card .stats-mini { animation-delay: 0.8s; }
+        .glass-card .footer-note { animation-delay: 0.9s; }
+
+        @media (max-width: 700px) {
+            .glass-card {
+                padding: 2rem 1.5rem;
+            }
+            h1 {
+                font-size: 2.5rem;
+            }
+            .manifesto-title {
+                font-size: 1.4rem;
+            }
+            .principles-list li {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-blob blob1"></div>
+    <div class="bg-blob blob2"></div>
+    <div class="bg-blob blob3"></div>
+    <div class="bg-blob blob4"></div>
+    <div class="noise-overlay"></div>
+    <div class="grid-lines"></div>
+
+    <div class="container">
+        <div class="glass-card">
+            <div class="discord-glow-icon animate-child">
+                <i class="fab fa-discord"></i>
+            </div>
+            <h1 class="animate-child">Castro famq</h1>
+            <div class="purple-badge animate-child">
+                <i class="fas fa-gem" style="font-size: 0.8rem; margin-right: 6px;"></i> единство > задачи
+            </div>
+
+            <div class="animate-child">
+                <div class="manifesto-title">✦ Кто такие Castro famq?</div>
+                <ul class="principles-list">
+                    <li><span class="highlight">Мы не нанимаем людей на одну задачу.</span> Ты вступаешь в семью, а значит, участвуешь во всем движе. Мы тут за единство, а не за полумеры.</li>
+                    <li><span class="highlight">Мы НЕ ждем:</span> малышей, фриков и людей, которым нужно объяснять элементарные вещи. Нам нужны адекватные и сообразительные люди.</li>
+                    <li><span class="highlight">Мы не живем ГТАшкой и не сидим "сами по себе".</span> В свободное время мы играем в другие игры, развиваемся и поддерживаем друг друга. Castro famq — это драйв, взаимопомощь и живое комьюнити.</li>
+                </ul>
+                <div class="quote-note">
+                    <i class="fas fa-crown" style="margin-right: 8px; color: #c084fc;"></i> 
+                    Готов быть частью семьи? Жми на кнопку и залетай в наше сообщество.
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 0.5rem;">
+                <a href="https://discord.gg/castromj" class="discord-join-btn animate-child" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-discord"></i> Присоединиться к Castro famq
+                </a>
+            </div>
+
+            <div class="stats-mini animate-child">
+                <div class="stat-item"><i class="fas fa-users"></i> 180 участников</div>
+                <div class="stat-item"><i class="fas fa-comment-dots"></i> 24/7 движ</div>
+                <div class="stat-item"><i class="fas fa-dice-d6"></i> Игры & коллабы</div>
+            </div>
+
+            <div class="footer-note animate-child">
+                🔮 <strong>Discord.gg/castromj</strong> — твой пропуск в Castro famq | Без фриков, только адекватные
+            </div>
+        </div>
+    </div>
+
+    <!-- Трейл за курсором -->
+    <script>
+        (function() {
+            const cursorGlow = document.createElement('div');
+            cursorGlow.style.position = 'fixed';
+            cursorGlow.style.width = '380px';
+            cursorGlow.style.height = '380px';
+            cursorGlow.style.borderRadius = '50%';
+            cursorGlow.style.background = 'radial-gradient(circle, rgba(168, 85, 247, 0.25) 0%, rgba(139, 92, 246, 0.1) 40%, rgba(98, 0, 255, 0) 80%)';
+            cursorGlow.style.pointerEvents = 'none';
+            cursorGlow.style.zIndex = '9998';
+            cursorGlow.style.transform = 'translate(-50%, -50%)';
+            cursorGlow.style.opacity = '0';
+            cursorGlow.style.transition = 'opacity 0.3s';
+            document.body.appendChild(cursorGlow);
+
+            let mousePos = { x: 0, y: 0 };
+            let glowPos = { x: 0, y: 0 };
+            let animationFrameId = null;
+            let isMoving = false;
+
+            function updateGlow() {
+                if (!isMoving) return;
+                glowPos.x += (mousePos.x - glowPos.x) * 0.18;
+                glowPos.y += (mousePos.y - glowPos.y) * 0.18;
+                cursorGlow.style.left = glowPos.x + 'px';
+                cursorGlow.style.top = glowPos.y + 'px';
+                animationFrameId = requestAnimationFrame(updateGlow);
+            }
+
+            document.addEventListener('mousemove', (e) => {
+                mousePos.x = e.clientX;
+                mousePos.y = e.clientY;
+                if (cursorGlow.style.opacity === '0') {
+                    cursorGlow.style.opacity = '1';
+                    isMoving = true;
+                    if (animationFrameId) cancelAnimationFrame(animationFrameId);
+                    animationFrameId = requestAnimationFrame(updateGlow);
+                }
+            });
+
+            document.addEventListener('mouseleave', () => {
+                cursorGlow.style.opacity = '0';
+                isMoving = false;
+                if (animationFrameId) {
+                    cancelAnimationFrame(animationFrameId);
+                    animationFrameId = null;
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
